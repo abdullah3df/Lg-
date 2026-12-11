@@ -3,46 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مجسم ودليل مايكرويف LG MH 6565 CPB الواقعي</title>
+  <title>مجسم ودليل مايكرويف LG NeoChef MH 6565 CPB</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Cairo', sans-serif; background-color: #090b10; color: #f1f5f9; }
-    
-    /* Realistic 7-Segment Blue/White LED Glow */
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #07090d;
+      color: #f1f5f9;
+    }
+
+    /* Matte Gunmetal Top & Bottom Bezels (Matches real LG NeoChef frame) */
+    .metal-bezel-top {
+      background: linear-gradient(180deg, #43474e 0%, #31353b 55%, #24272c 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .metal-bezel-bottom {
+      background: linear-gradient(180deg, #272a30 0%, #34383f 45%, #23262b 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Seamless Smoked Glossy Black Glass */
+    .smoked-glass {
+      background:
+        linear-gradient(125deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.015) 36%, rgba(0,0,0,0) 40%),
+        linear-gradient(160deg, #111419 0%, #050608 55%, #0b0d11 100%);
+    }
+
+    /* Realistic Perforated Door Mesh behind Smoked Glass */
+    .door-mesh {
+      background-image: radial-gradient(rgba(190, 200, 215, 0.19) 1.1px, transparent 1.25px);
+      background-size: 6px 6px;
+    }
+
+    /* Warm Interior Cavity Light Glow when active */
+    .cavity-light {
+      background: radial-gradient(circle at 42% 48%, rgba(251, 191, 36, 0.24) 0%, rgba(245, 158, 11, 0.08) 38%, transparent 72%);
+      transition: opacity 0.45s ease;
+    }
+
+    /* Authentic Slanted Crisp White-Blue 7-Segment LED */
     .led-display {
-      font-family: 'Courier New', monospace;
-      color: #e0f2fe;
-      text-shadow: 0 0 8px #38bdf8, 0 0 18px #0284c7, 0 0 28px #0369a1;
-      letter-spacing: 3px;
+      font-family: 'Courier New', ui-monospace, monospace;
+      font-style: italic;
+      color: #f0f9ff;
+      text-shadow:
+        0 0 6px rgba(224, 242, 254, 0.95),
+        0 0 14px rgba(96, 165, 250, 0.85),
+        0 0 26px rgba(37, 99, 235, 0.65);
+      letter-spacing: 2.5px;
+      transform: skewX(-7deg);
     }
 
-    /* Realistic Smoked Black Glass Front */
-    .glass-panel {
-      background: linear-gradient(145deg, #16181d 0%, #07080a 55%, #111318 100%);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.12), 0 20px 40px rgba(0,0,0,0.85);
+    .led-icon-glow {
+      filter: drop-shadow(0 0 4px rgba(224, 242, 254, 0.95)) drop-shadow(0 0 10px rgba(96, 165, 250, 0.8));
     }
 
-    /* Metallic Brushed Rotary Dial */
-    .rotary-knob {
+    /* Authentic Black Brushed Rotary Knob + Polished Chrome Bevel Ring */
+    .knob-housing {
+      background: radial-gradient(circle at 32% 28%, #2c3037 0%, #0f1114 68%, #050607 100%);
+      box-shadow:
+        0 14px 26px rgba(0, 0, 0, 0.95),
+        0 2px 5px rgba(0, 0, 0, 0.9),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .knob-chrome-ring {
       background: conic-gradient(
-        from 45deg,
-        #1f2124, #4b4f56, #1c1e21, #52565e,
-        #181a1d, #484c52, #1f2124
+        from 25deg,
+        #71767f, #e5e7eb, #52565e, #f3f4f6,
+        #3f434a, #d1d5db, #6b7280, #71767f
       );
-      box-shadow: 0 8px 18px rgba(0,0,0,0.9), inset 0 1px 2px rgba(255,255,255,0.3);
+      padding: 2.5px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    .knob-face {
+      background: conic-gradient(
+        from 0deg,
+        #14161a 0deg, #2b2f36 42deg, #101215 95deg,
+        #323740 155deg, #111317 215deg, #292d34 285deg, #14161a 360deg
+      );
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.75);
       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     /* Touch Icon Highlight Animation */
     .touch-zone {
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
       border: 1.5px solid transparent;
+    }
+    .touch-zone:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.14);
     }
     .touch-zone.active-glow {
       border-color: #22c55e;
       background: rgba(34, 197, 94, 0.14);
-      box-shadow: 0 0 18px rgba(34, 197, 94, 0.55);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.5);
       transform: scale(1.05);
     }
 
@@ -60,20 +118,38 @@
       color: white;
       border-color: #38bdf8;
     }
+
+    /* Styled Code Pills inside Steps */
+    #liveStepsBox code {
+      direction: ltr;
+      display: inline-block;
+      font-family: 'Courier New', monospace;
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0 6px;
+      border-radius: 6px;
+      margin: 0 2px;
+    }
+
+    .labels-hidden .panel-ar-label {
+      display: none;
+    }
   </style>
 </head>
 <body class="min-h-screen pb-16">
 
   <!-- Header -->
-  <header class="bg-slate-900/95 border-b border-slate-800 sticky top-0 z-50 px-3 py-2.5 shadow-lg backdrop-blur">
-    <div class="max-w-xl mx-auto flex items-center justify-between">
+  <header class="bg-slate-900/95 border-b border-slate-800 sticky top-0 z-40 px-3 py-2.5 shadow-lg backdrop-blur">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
       <div>
         <h1 class="text-sm sm:text-base font-black text-white">LG NeoChef <span class="text-sky-400">MH 6565 CPB</span></h1>
-        <p class="text-[11px] text-slate-400">مجسم مطابق للواقع 100% (اليسار يسار واليمين يمين) + بيانات PDF</p>
+        <p class="text-[11px] text-slate-400">مجسم مطابق لواجهة الجهاز الحقيقية + دليل الـ 43 برنامجاً</p>
       </div>
-      <div class="flex gap-1.5">
-        <button onclick="toggleSpecsModal()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold px-2.5 py-1.5 rounded-lg text-amber-300">
-          📄 مواصفات PDF
+      <div class="flex gap-1.5 shrink-0">
+        <button onclick="toggleSpecsModal(true)" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold px-2.5 py-1.5 rounded-lg text-amber-300">
+          📄 المواصفات
         </button>
         <button onclick="showAllPrograms()" class="bg-sky-600 hover:bg-sky-500 text-[11px] font-bold px-2.5 py-1.5 rounded-lg text-white">
           الـ 43 برنامج
@@ -82,193 +158,255 @@
     </div>
   </header>
 
-  <main class="max-w-xl mx-auto px-3 mt-4 space-y-5">
+  <main class="max-w-2xl mx-auto px-3 mt-4 space-y-5">
 
-    <!-- ================= REALISTIC 3D/2D MICROWAVE MODEL (FORCED LTR FOR PHYSICAL ACCURACY) ================= -->
-    <section class="bg-slate-900/80 border border-slate-800 rounded-3xl p-3 sm:p-4 shadow-2xl">
-      <div class="flex items-center justify-between mb-2 text-xs">
-        <span class="font-bold text-slate-300">👇 المجسم الواقعي (اضغط على أي زر في المايكرويف أو اختر أكلة من الأسفل):</span>
-        <span id="viewToggleBtn" onclick="toggleFullDoor()" class="cursor-pointer text-sky-400 hover:underline text-[11px] font-bold">
-          إظهار/إخفاء باب المايكرويف
-        </span>
+    <!-- ================= REALISTIC LG NEOCHEF FRONT CHASSIS ================= -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-3xl p-3 sm:p-4 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 text-xs">
+        <span class="font-bold text-slate-300">👇 اضغط أي زر على الواجهة أو اختر أكلة من الأسفل:</span>
+        <div class="flex items-center gap-2 text-[11px] font-bold">
+          <button id="labelsToggleBtn" onclick="togglePanelLabels()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 px-2.5 py-1 rounded-lg">
+            إخفاء التسميات
+          </button>
+          <button id="viewToggleBtn" onclick="toggleFullDoor()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 px-2.5 py-1 rounded-lg">
+            إظهار/إخفاء الباب
+          </button>
+        </div>
       </div>
 
-      <!-- OUTER MICROWAVE CHASSIS (LTR LOCKED SO LEFT IS ALWAYS PHYSICAL LEFT) -->
-      <div dir="ltr" class="w-full bg-neutral-950 border-4 border-neutral-800 rounded-2xl p-2 sm:p-3 shadow-2xl flex items-stretch gap-1.5 select-none">
-        
-        <!-- LEFT SIDE: SMOKED GLASS DOOR (Echte Glasfront - 25L) -->
-        <div id="mwDoor" class="hidden sm:flex flex-1 glass-panel rounded-l-xl border-r-2 border-neutral-900 p-3 flex-col justify-between relative overflow-hidden">
-          <!-- Top subtle reflection -->
-          <div class="flex justify-between items-center text-[10px] text-neutral-400 font-sans">
-            <span class="bg-neutral-900/90 border border-neutral-700 px-2 py-0.5 rounded text-neutral-300 font-bold">25 Liter</span>
-            <span class="text-neutral-500">Quarzgrill 900W | 1000W</span>
-          </div>
+      <!-- OUTER MICROWAVE UNIT (FORCED LTR FOR PHYSICAL ACCURACY) -->
+      <div id="microwaveChassis" dir="ltr" class="w-full rounded-2xl overflow-hidden shadow-[0_24px_55px_rgba(0,0,0,0.95)] border border-neutral-700/70 bg-neutral-950 select-none">
 
-          <!-- Center Interior Window Simulation -->
-          <div class="my-auto mx-auto w-full max-w-[210px] h-36 rounded-xl border border-neutral-800/80 bg-black/70 flex flex-col items-center justify-center p-2 text-center relative">
-            <div id="insideTrayIcon" class="text-3xl mb-1">🐟</div>
-            <div id="insideTrayText" class="text-[11px] text-amber-300 font-bold leading-tight">الصحن الزجاجي الدوار (29.2 سم)</div>
-            <div class="text-[9px] text-neutral-500 mt-1">EasyClean™ Antibakteriell</div>
+        <!-- TOP MATTE METALLIC BEZEL WITH SMART DIAGNOSIS LOGO -->
+        <div class="metal-bezel-top px-4 py-2.5 flex items-center justify-between">
+          <div id="topLeftBrand" class="hidden sm:flex items-center gap-1.5 opacity-85">
+            <span class="w-4 h-4 rounded-full bg-rose-700 text-white text-[9px] font-black inline-flex items-center justify-center">LG</span>
+            <span class="text-xs font-bold tracking-wider text-neutral-300 font-sans">NeoChef™</span>
           </div>
-
-          <!-- Bottom LG Logo & Smart Inverter Badge -->
-          <div class="flex items-center justify-between text-neutral-400 font-sans pt-1">
-            <div class="flex items-center gap-1">
-              <span class="w-4 h-4 rounded-full bg-rose-700 text-white text-[9px] font-black inline-flex items-center justify-center">LG</span>
-              <span class="text-xs font-bold tracking-wider text-neutral-300">NeoChef™</span>
+          <!-- Smart Diagnosis Emblem (Positioned over the control panel on the right) -->
+          <div class="ml-auto w-full sm:w-64 flex flex-col items-center justify-center">
+            <div class="flex flex-col items-center leading-none opacity-85">
+              <svg class="w-7 h-7 stroke-neutral-200 fill-none" viewBox="0 0 36 36" stroke-width="1.8">
+                <circle cx="16" cy="15" r="10.5"/>
+                <path d="M16 10.5 v9 M11.5 15 h9" stroke-linecap="round"/>
+                <!-- Little phone outline at bottom-right -->
+                <rect x="21" y="16" width="6.5" height="11" rx="1.6" transform="rotate(24 24 21)" fill="#2d3137" stroke="#e5e7eb" stroke-width="1.4"/>
+                <line x1="22.8" y1="22.8" x2="24.8" y2="23.7" stroke="#e5e7eb" stroke-width="1.2"/>
+              </svg>
+              <span class="text-[9.5px] font-sans font-bold tracking-tight text-neutral-200 mt-0.5">Smart</span>
+              <span class="text-[9.5px] font-sans font-bold tracking-tight text-neutral-200 -mt-0.5">Diagnosis™</span>
             </div>
-            <span class="text-[9px] border border-emerald-700/60 bg-emerald-950/40 text-emerald-300 px-1.5 py-0.5 rounded">Smart Inverter 10Y</span>
           </div>
         </div>
 
-        <!-- RIGHT SIDE: EXACT CONTROL PANEL FROM USER PHOTO (Source 3) -->
-        <div class="w-full sm:w-64 glass-panel rounded-xl border border-neutral-800 px-4 py-4 flex flex-col items-center justify-between relative">
-          
-          <!-- Direction Helper Labels -->
-          <div class="w-full flex justify-between text-[10px] text-slate-400 font-bold mb-1 border-b border-neutral-800 pb-1">
-            <span>⬅️ يسار اللوحة الحقيقي</span>
-            <span>يمين اللوحة الحقيقي ➡️</span>
+        <!-- MIDDLE SEAMLESS SMOKED BLACK GLASS (DOOR + CONTROL PANEL) -->
+        <div class="smoked-glass flex flex-col sm:flex-row items-stretch relative">
+
+          <!-- LEFT: SEAMLESS GLASS DOOR WITH PERFORATED MESH & WARM CAVITY GLOW -->
+          <div id="mwDoor" class="flex-1 relative min-h-[220px] sm:min-h-[385px] p-4 flex flex-col justify-between overflow-hidden border-b sm:border-b-0 sm:border-r border-white/[0.05]">
+            <!-- Mesh Window -->
+            <div class="absolute inset-3 sm:inset-5 rounded-lg door-mesh border border-white/[0.04] overflow-hidden">
+              <div id="cavityGlow" class="cavity-light absolute inset-0 opacity-85"></div>
+            </div>
+
+            <!-- Top Specs Badge -->
+            <div class="relative z-10 flex justify-between items-center text-[10px] text-neutral-400 font-sans">
+              <span class="bg-black/60 border border-white/10 px-2 py-0.5 rounded text-neutral-300 font-bold">25L | EasyClean™</span>
+              <span class="text-neutral-400">1000W / Grill 900W</span>
+            </div>
+
+            <!-- Interior Dish / Accessory Preview -->
+            <div class="relative z-10 my-auto mx-auto w-full max-w-[215px] rounded-xl border border-white/10 bg-black/55 backdrop-blur-[2px] px-3 py-3 text-center shadow-lg">
+              <div id="insideTrayIcon" class="text-3xl mb-1">🐟</div>
+              <div id="insideTrayText" dir="rtl" class="text-[11px] text-amber-300 font-bold leading-snug">الصحن الزجاجي الدوار (29.2 سم)</div>
+            </div>
+
+            <!-- Subtle Bottom Reflection Hint -->
+            <div class="relative z-10 flex items-center justify-between text-[9.5px] text-neutral-500 font-sans">
+              <span>Echte Glasfront</span>
+              <span>Ø 29.2 cm</span>
+            </div>
           </div>
 
-          <!-- 1. BLUE/WHITE 7-SEGMENT LED DISPLAY -->
-          <div class="w-full bg-black/95 border border-neutral-800 rounded-xl py-3 px-3 my-1.5 text-center shadow-inner relative">
-            <div id="ledScreen" class="led-display text-3xl font-black">0</div>
-            <div id="ledArabicHint" dir="rtl" class="text-[11px] font-bold text-emerald-400 mt-1">جاهز للتشغيل</div>
-          </div>
+          <!-- RIGHT: AUTHENTIC CONTROL PANEL (SEAMLESS ON GLASS) -->
+          <div class="w-full sm:w-64 px-4 py-4 flex flex-col items-center justify-between relative">
 
-          <!-- 2. FOUR TOUCH ICONS (2x2 EXACTLY AS PHOTO: Left is Left, Right is Right) -->
-          <div class="grid grid-cols-2 gap-x-6 gap-y-4 my-3 w-full px-2">
-            
-            <!-- TOP-LEFT: Cooking Mode (Wave square + Grill square) -->
-            <button onclick="panelButtonClick('mode')" id="btn-phys-mode" class="touch-zone rounded-xl p-2 flex flex-col items-center justify-center relative group">
-              <span id="badge-mode" class="hidden absolute -top-2.5 left-1/2 -translate-x-1/2 bg-emerald-500 text-black text-[10px] font-black px-2 py-0.5 rounded-full whitespace-nowrap shadow">اضغط هنا</span>
-              <svg class="w-12 h-8 stroke-white fill-none" viewBox="0 0 64 40" stroke-width="2.5">
-                <!-- Left Square: Microwave Waves -->
-                <rect x="2" y="4" width="27" height="28" rx="3"/>
-                <path d="M7 12 Q11 9 15 12 T23 12" stroke-linecap="round"/>
-                <path d="M7 18 Q11 15 15 18 T23 18" stroke-linecap="round"/>
-                <path d="M7 24 Q11 21 15 24 T23 24" stroke-linecap="round"/>
-                <!-- Right Square: Quartz Grill -->
-                <rect x="33" y="4" width="27" height="28" rx="3"/>
-                <polyline points="37,11 41,15 45,11 49,15 53,11 56,14" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span class="text-[10px] text-slate-300 font-bold mt-1">طبخ / شواية (يسار فوق)</span>
-            </button>
+            <!-- 1. SEAMLESS LED DISPLAY WITH TOP STATUS ICON (MATCHES PHOTO) -->
+            <div class="w-full py-2 px-2 text-center relative min-h-[82px] flex flex-col items-center justify-center">
+              <!-- Active Mode Glow Icon above digits -->
+              <div id="ledTopIcon" class="h-5 mb-1 flex items-center justify-center led-icon-glow">
+                <!-- Populated dynamically -->
+              </div>
+              <div id="ledScreen" dir="ltr" class="led-display text-[34px] leading-none font-black">dEF 3</div>
+              <div id="ledArabicHint" dir="rtl" class="text-[11px] font-bold text-emerald-400/95 mt-1.5 truncate max-w-full">جاهز للتشغيل</div>
+            </div>
 
-            <!-- TOP-RIGHT: Inverter Defrost (** + drops + Inverter) -->
-            <button onclick="panelButtonClick('defrost')" id="btn-phys-defrost" class="touch-zone rounded-xl p-2 flex flex-col items-center justify-center relative group">
-              <span id="badge-defrost" class="hidden absolute -top-2.5 left-1/2 -translate-x-1/2 bg-emerald-500 text-black text-[10px] font-black px-2 py-0.5 rounded-full whitespace-nowrap shadow">اضغط هنا</span>
-              <svg class="w-12 h-8 stroke-white fill-none" viewBox="0 0 64 44" stroke-width="2.2">
-                <!-- 2 Snowflakes -->
-                <path d="M22 4 v10 M17 9 h10 M18.5 5.5 l7 7 M25.5 5.5 l-7 7" stroke-linecap="round"/>
-                <path d="M40 4 v10 M35 9 h10 M36.5 5.5 l7 7 M43.5 5.5 l-7 7" stroke-linecap="round"/>
-                <!-- 2 Drops -->
-                <path d="M22 17 C22 17 18 23 18 25.5 A4 4 0 0 0 26 25.5 C26 23 22 17 22 17 Z"/>
-                <path d="M40 17 C40 17 36 23 36 25.5 A4 4 0 0 0 44 25.5 C44 23 40 17 40 17 Z"/>
-                <!-- Inverter text -->
-                <text x="31" y="41" fill="white" stroke="none" font-size="11" font-family="sans-serif" font-weight="bold" text-anchor="middle">Inverter</text>
-              </svg>
-              <span class="text-[10px] text-sky-300 font-bold mt-1">فك التجميد (يمين فوق)</span>
-            </button>
+            <!-- 2. FOUR TOUCH ICONS (2x2 EXACTLY AS PHOTO) -->
+            <div class="grid grid-cols-2 gap-x-5 gap-y-3.5 my-2.5 w-full px-1">
 
-            <!-- MIDDLE-LEFT: Healthy Fry (Chicken leg + drop + tray) -->
-            <button onclick="panelButtonClick('fry')" id="btn-phys-fry" class="touch-zone rounded-xl p-2 flex flex-col items-center justify-center relative group">
-              <span id="badge-fry" class="hidden absolute -top-2.5 left-1/2 -translate-x-1/2 bg-emerald-500 text-black text-[10px] font-black px-2 py-0.5 rounded-full whitespace-nowrap shadow">اضغط هنا</span>
-              <svg class="w-12 h-8 stroke-white fill-none" viewBox="0 0 64 42" stroke-width="2.4">
-                <!-- Chicken drumstick outline -->
-                <path d="M18 14 C12 10 12 22 18 20 C22 20 26 22 34 20 C38 19 38 11 34 10 C26 8 22 12 18 14 Z" stroke-linejoin="round"/>
-                <rect x="38" y="12" width="9" height="5" rx="2"/>
-                <!-- Oil Drop -->
-                <path d="M30 24 C30 24 28 28 28 29.5 A2 2 0 0 0 32 29.5 C32 28 30 24 30 24 Z" fill="white"/>
-                <!-- Crispy Tray Underneath -->
-                <path d="M14 29 L17 37 H45 L48 29" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span class="text-[10px] text-amber-300 font-bold mt-1">الهوائية / قلي (يسار وسط)</span>
-            </button>
+              <!-- TOP-LEFT: Cooking Mode (Wave square + Grill square) -->
+              <button onclick="panelButtonClick('mode')" id="btn-phys-mode" class="touch-zone rounded-xl py-2 px-1.5 flex flex-col items-center justify-center relative">
+                <span id="badge-mode" dir="rtl" class="hidden absolute -top-2.5 left-1/2 -translate-x-1/2 bg-emerald-500 text-black text-[10px] font-black px-2 py-0.5 rounded-full whitespace-nowrap shadow">اضغط هنا</span>
+                <svg class="w-11 h-7 stroke-white/95 fill-none" viewBox="0 0 60 36" stroke-width="2">
+                  <!-- Left: Microwave -->
+                  <rect x="2" y="4" width="25" height="26" rx="2.5"/>
+                  <path d="M7 11 Q10.5 8.5 14 11 T22 11" stroke-linecap="round"/>
+                  <path d="M7 17 Q10.5 14.5 14 17 T22 17" stroke-linecap="round"/>
+                  <path d="M7 23 Q10.5 20.5 14 23 T22 23" stroke-linecap="round"/>
+                  <!-- Right: Quartz Grill -->
+                  <rect x="31" y="4" width="25" height="26" rx="2.5"/>
+                  <polyline points="35,10 38.5,14 42,10 45.5,14 49,10 52,13" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span dir="rtl" class="panel-ar-label text-[9.5px] text-slate-300 font-bold mt-1 text-center leading-tight">طبخ / شواية</span>
+              </button>
 
-            <!-- MIDDLE-RIGHT: Auto Inverter (Cloud/Cloche + Auto + Inverter) -->
-            <button onclick="panelButtonClick('auto')" id="btn-phys-auto" class="touch-zone rounded-xl p-2 flex flex-col items-center justify-center relative group">
-              <span id="badge-auto" class="hidden absolute -top-2.5 left-1/2 -translate-x-1/2 bg-emerald-500 text-black text-[10px] font-black px-2 py-0.5 rounded-full whitespace-nowrap shadow">اضغط هنا</span>
-              <svg class="w-12 h-8 stroke-white fill-none" viewBox="0 0 64 44" stroke-width="2.2">
-                <!-- Dome / Cloche top -->
-                <path d="M18 16 C18 9 27 8 30 12 C34 6 45 9 45 16" stroke-linecap="round"/>
-                <!-- Auto text & tray bracket -->
-                <text x="31" y="25" fill="white" stroke="none" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">Auto</text>
-                <path d="M14 20 L16 28 H46 L48 20" stroke-linecap="round" stroke-linejoin="round"/>
-                <!-- Inverter text -->
-                <text x="31" y="40" fill="white" stroke="none" font-size="11" font-family="sans-serif" font-weight="bold" text-anchor="middle">Inverter</text>
-              </svg>
-              <span class="text-[10px] text-emerald-300 font-bold mt-1">أوتوماتيك (يمين وسط)</span>
-            </button>
+              <!-- TOP-RIGHT: Inverter Defrost (** + drops + Inverter) -->
+              <button onclick="panelButtonClick('defrost')" id="btn-phys-defrost" class="touch-zone rounded-xl py-2 px-1.5 flex flex-col items-center justify-center relative">
+                <span id="badge-defrost" dir="rtl" class="hidden absolute -top-2.5 left-1/2 -translate-x-1/2 bg-emerald-500 text-black text-[10px] font-black px-2 py-0.5 rounded-full whitespace-nowrap shadow">اضغط هنا</span>
+                <svg class="w-11 h-8 stroke-white/95 fill-none" viewBox="0 0 60 44" stroke-width="1.9">
+                  <!-- 2 Snowflakes -->
+                  <path d="M21 4 v9 M16.5 8.5 h9 M18 5.5 l6 6 M24 5.5 l-6 6" stroke-linecap="round"/>
+                  <path d="M39 4 v9 M34.5 8.5 h9 M36 5.5 l6 6 M42 5.5 l-6 6" stroke-linecap="round"/>
+                  <!-- 2 Water Drops -->
+                  <path d="M21 16.5 C21 16.5 17.5 22 17.5 24.3 A3.5 3.5 0 0 0 24.5 24.3 C24.5 22 21 16.5 21 16.5 Z"/>
+                  <path d="M39 16.5 C39 16.5 35.5 22 35.5 24.3 A3.5 3.5 0 0 0 42.5 24.3 C42.5 22 39 16.5 39 16.5 Z"/>
+                  <!-- Inverter text -->
+                  <text x="30" y="40" fill="rgba(255,255,255,0.95)" stroke="none" font-size="11.5" font-family="sans-serif" font-weight="600" text-anchor="middle">Inverter</text>
+                </svg>
+                <span dir="rtl" class="panel-ar-label text-[9.5px] text-sky-300 font-bold mt-0.5 text-center leading-tight">فك التجميد</span>
+              </button>
 
-          </div>
+              <!-- MIDDLE-LEFT: Healthy Fry (Drumstick + Drop + Tray - Refined to match photo) -->
+              <button onclick="panelButtonClick('fry')" id="btn-phys-fry" class="touch-zone rounded-xl py-2 px-1.5 flex flex-col items-center justify-center relative">
+                <span id="badge-fry" dir="rtl" class="hidden absolute -top-2.5 left-1/2 -translate-x-1/2 bg-emerald-500 text-black text-[10px] font-black px-2 py-0.5 rounded-full whitespace-nowrap shadow">اضغط هنا</span>
+                <svg class="w-11 h-8 stroke-white/95 fill-none" viewBox="0 0 60 42" stroke-width="2">
+                  <!-- Stylized Drumstick -->
+                  <path d="M14 14 C10 10 12 4.5 19 6 C23 4.5 29 5 33 8 C36 9.5 38 11 40 11 L43 10.2 A2.3 2.3 0 1 1 44.5 14 A2.3 2.3 0 1 1 42.5 17.2 L39.5 16.2 C35 19.5 23 20.5 17 18 C13 17 12.5 15.5 14 14 Z" stroke-linejoin="round"/>
+                  <!-- Small wave marks inside meat -->
+                  <path d="M18 11.5 Q21 10 24 11.5 T30 11.5" stroke-width="1.5" stroke-linecap="round"/>
+                  <!-- Oil drop -->
+                  <path d="M29 21.5 C29 21.5 26.8 25.2 26.8 26.8 A2.2 2.2 0 0 0 31.2 26.8 C31.2 25.2 29 21.5 29 21.5 Z" fill="rgba(255,255,255,0.95)" stroke="none"/>
+                  <!-- Tray underneath -->
+                  <path d="M13 25 L15.5 34.5 H42.5 L45 25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span dir="rtl" class="panel-ar-label text-[9.5px] text-amber-300 font-bold mt-0.5 text-center leading-tight">الهوائية / قلي صحي</span>
+              </button>
 
-          <!-- 3. REALISTIC ROTARY DIAL WITH - (LEFT) AND + (RIGHT) ARC -->
-          <div class="relative flex flex-col items-center my-2 w-full">
-            <!-- Curved - / + Arc exactly like Source 3 -->
-            <svg class="w-36 h-8 -mb-3 pointer-events-none" viewBox="0 0 140 34">
-              <path d="M 22 28 A 55 55 0 0 1 118 28" fill="none" stroke="#d4d4d8" stroke-width="1.6"/>
-              <!-- Left Minus -->
-              <text x="12" y="29" fill="#ffffff" font-size="18" font-family="monospace" font-weight="bold">-</text>
-              <!-- Right Plus -->
-              <text x="118" y="29" fill="#ffffff" font-size="16" font-family="monospace" font-weight="bold">+</text>
-            </svg>
+              <!-- MIDDLE-RIGHT: Auto Inverter (Cloche/Cloud + Auto + Tray + Inverter) -->
+              <button onclick="panelButtonClick('auto')" id="btn-phys-auto" class="touch-zone rounded-xl py-2 px-1.5 flex flex-col items-center justify-center relative">
+                <span id="badge-auto" dir="rtl" class="hidden absolute -top-2.5 left-1/2 -translate-x-1/2 bg-emerald-500 text-black text-[10px] font-black px-2 py-0.5 rounded-full whitespace-nowrap shadow">اضغط هنا</span>
+                <svg class="w-11 h-8 stroke-white/95 fill-none" viewBox="0 0 60 44" stroke-width="1.9">
+                  <!-- Top Dome / Steam Cloche -->
+                  <path d="M17 14 C16 8.5 23 6.5 27 9.5 C30 5 41 6.5 42 13.5" stroke-linecap="round"/>
+                  <!-- Auto text & dish -->
+                  <text x="30" y="22.5" fill="rgba(255,255,255,0.95)" stroke="none" font-size="9.5" font-family="sans-serif" font-weight="700" text-anchor="middle">Auto</text>
+                  <path d="M14 17.5 L16 26 H44 L46 17.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Inverter text -->
+                  <text x="30" y="40" fill="rgba(255,255,255,0.95)" stroke="none" font-size="11.5" font-family="sans-serif" font-weight="600" text-anchor="middle">Inverter</text>
+                </svg>
+                <span dir="rtl" class="panel-ar-label text-[9.5px] text-emerald-300 font-bold mt-0.5 text-center leading-tight">برامج أوتوماتيك</span>
+              </button>
 
-            <div class="flex items-center gap-3">
-              <button onclick="turnDial(-1)" class="bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-white text-xs font-bold w-8 h-8 rounded-full shadow active:scale-90" title="لف لليسار (-)">-</button>
-              
-              <!-- Physical Brushed Metal Knob -->
-              <div id="knobElement" class="w-20 h-20 rounded-full rotary-knob border-2 border-neutral-400/60 flex items-center justify-center relative cursor-pointer" onclick="turnDial(1)">
-                <div class="w-16 h-16 rounded-full border border-neutral-500/40 flex items-center justify-center">
-                  <span class="text-[10px] text-neutral-300 font-bold">لف القرص</span>
-                </div>
+            </div>
+
+            <!-- 3. AUTHENTIC ROTARY DIAL WITH CHROME BEVEL & INTERACTIVE - / + ARC -->
+            <div class="relative flex flex-col items-center my-2 w-full">
+              <!-- Delicate Silver Arc with Clickable - and + -->
+              <div class="relative w-36 h-8 -mb-2.5 flex items-end justify-between px-1">
+                <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 144 36">
+                  <path d="M 24 31 A 56 56 0 0 1 120 31" fill="none" stroke="rgba(229,231,235,0.72)" stroke-width="1.2"/>
+                </svg>
+                <button onclick="turnDial(-1)" class="relative z-10 w-7 h-7 rounded-full hover:bg-white/10 active:scale-90 text-neutral-200 text-lg font-light flex items-center justify-center leading-none" title="لف القرص لليسار (-)">−</button>
+                <button onclick="turnDial(1)" class="relative z-10 w-7 h-7 rounded-full hover:bg-white/10 active:scale-90 text-neutral-200 text-base font-light flex items-center justify-center leading-none" title="لف القرص لليمين (+)">+</button>
               </div>
 
-              <button onclick="turnDial(1)" class="bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-white text-xs font-bold w-8 h-8 rounded-full shadow active:scale-90" title="لف لليمين (+)">+</button>
+              <!-- Real Brushed Black Metal Knob with Chrome Ring (No text on knob) -->
+              <button onclick="turnDial(1)" class="knob-housing w-[86px] h-[86px] rounded-full p-1.5 flex items-center justify-center cursor-pointer active:scale-[0.97] transition" title="اضغط للف القرص والانتقال للبرنامج التالي">
+                <div class="knob-chrome-ring w-full h-full rounded-full">
+                  <div id="knobElement" class="knob-face w-full h-full rounded-full relative">
+                    <!-- Very subtle machined dot indicator -->
+                    <span class="w-1.5 h-1.5 rounded-full bg-white/40 absolute top-2 left-1/2 -translate-x-1/2"></span>
+                  </div>
+                </div>
+              </button>
+
+              <span id="dialInstruction" dir="rtl" class="panel-ar-label text-[10px] text-amber-300/90 font-bold mt-2 text-center">اضغط (−) أو (+) أو القرص للتنقل</span>
             </div>
-            <span id="dialInstruction" dir="rtl" class="text-[11px] text-amber-300 font-bold mt-1.5">قرص الاختيار والوزن والوقت</span>
+
+            <!-- 4. BOTTOM ROW: CORAL-RED STOP/CLEAR (LEFT) | WHITE START/+30S (RIGHT) -->
+            <div class="grid grid-cols-2 gap-4 w-full px-2 mt-2">
+
+              <!-- BOTTOM-LEFT: RED STOP / CLEAR (Exact Photo Shape) -->
+              <button onclick="pressStopButton()" id="btn-phys-stop" class="touch-zone rounded-xl py-1.5 px-1 flex flex-col items-center justify-center">
+                <svg class="w-11 h-7" viewBox="0 0 56 32" fill="none">
+                  <circle cx="20" cy="13" r="8.5" stroke="#e2533e" stroke-width="2"/>
+                  <polygon points="16.2,10.2 23.8,10.2 20,17.2" stroke="#e2533e" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+                  <circle cx="35.5" cy="14" r="5.8" stroke="#e2533e" stroke-width="2"/>
+                  <line x1="9" y1="26.5" x2="46" y2="26.5" stroke="#e2533e" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span dir="rtl" class="panel-ar-label text-[9.5px] text-red-400 font-bold mt-0.5 text-center">إيقاف / مسح</span>
+              </button>
+
+              <!-- BOTTOM-RIGHT: WHITE START / +30S (Exact Photo Paired Diamonds + Bolt) -->
+              <button onclick="pressStartButton()" id="btn-phys-start" class="touch-zone rounded-xl py-1.5 px-1 flex flex-col items-center justify-center">
+                <svg class="w-11 h-7" viewBox="0 0 56 32" fill="none">
+                  <!-- Left Diamond + Vertical Line -->
+                  <polygon points="18.5,5 26.5,13 18.5,21 10.5,13" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/>
+                  <line x1="18.5" y1="9.2" x2="18.5" y2="16.8" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Right Diamond + Lightning Bolt -->
+                  <polygon points="34,5 42,13 34,21 26,13" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/>
+                  <polyline points="44.5,7.5 39.5,13.5 44,13.5 39.5,20" stroke="rgba(255,255,255,0.95)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Bottom White Bar -->
+                  <line x1="9" y1="26.5" x2="46" y2="26.5" stroke="rgba(255,255,255,0.95)" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span dir="rtl" class="panel-ar-label text-[9.5px] text-sky-300 font-bold mt-0.5 text-center">تشغيل +30ث</span>
+              </button>
+
+            </div>
+
           </div>
-
-          <!-- 4. BOTTOM ROW: LEFT = RED STOP/CLEAR | RIGHT = WHITE START/+30S -->
-          <div class="grid grid-cols-2 gap-6 w-full px-3 mt-3 pt-2 border-t border-neutral-900">
-            
-            <!-- BOTTOM-LEFT: RED STOP / CLEAR -->
-            <button onclick="pressStopButton()" id="btn-phys-stop" class="touch-zone rounded-xl p-1.5 flex flex-col items-center justify-center">
-              <svg class="w-12 h-7" viewBox="0 0 60 32" fill="none">
-                <circle cx="21" cy="13" r="9" stroke="#ef4444" stroke-width="2.2"/>
-                <polygon points="17,9 25,9 21,18" stroke="#ef4444" stroke-width="1.8" fill="none"/>
-                <circle cx="37" cy="14" r="6.5" stroke="#ef4444" stroke-width="2.2"/>
-                <line x1="10" y1="27" x2="48" y2="27" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-              <span class="text-[10px] text-red-400 font-bold">إيقاف / مسح (يسار تحت)</span>
-            </button>
-
-            <!-- BOTTOM-RIGHT: WHITE START / +30s -->
-            <button onclick="pressStartButton()" id="btn-phys-start" class="touch-zone rounded-xl p-1.5 flex flex-col items-center justify-center">
-              <svg class="w-12 h-7" viewBox="0 0 60 32" fill="none">
-                <polygon points="21,4 30,13 21,22 12,13" stroke="#ffffff" stroke-width="2.2"/>
-                <line x1="21" y1="9" x2="21" y2="17" stroke="#ffffff" stroke-width="2.2"/>
-                <polygon points="36,4 45,13 36,22 27,13" stroke="#ffffff" stroke-width="2.2"/>
-                <polyline points="46,8 42,14 47,14 43,21" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <line x1="10" y1="27" x2="50" y2="27" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-              <span class="text-[10px] text-sky-300 font-bold">تشغيل +30ث (يمين تحت)</span>
-            </button>
-
-          </div>
-
         </div>
+
+        <!-- BOTTOM MATTE METALLIC BEZEL WITH SMART INVERTER 10Y WARRANTY LOGO -->
+        <div class="metal-bezel-bottom px-4 py-2.5 flex items-center justify-between">
+          <div class="hidden sm:block text-[10px] text-neutral-400 font-sans tracking-wide opacity-75">
+            MH 6565 CPB
+          </div>
+          <!-- Smart Inverter MAGNETRON | 10 YEAR WARRANTY (Matches real bottom-right badge) -->
+          <div class="ml-auto w-full sm:w-64 flex items-center justify-center gap-2.5 text-neutral-200/85 font-sans">
+            <div class="text-right leading-none">
+              <div class="text-[9.5px] font-bold tracking-tight">Smart</div>
+              <div class="text-[10.5px] font-extrabold tracking-tight -mt-0.5">Inverter</div>
+              <div class="text-[6.5px] tracking-widest text-neutral-400 mt-0.5">MAGNETRON</div>
+            </div>
+            <div class="w-px h-7 bg-neutral-400/50"></div>
+            <div class="flex flex-col items-center leading-none">
+              <div class="flex items-center">
+                <span class="text-lg font-black leading-none tracking-tighter">1</span>
+                <span class="w-4 h-4 rounded-full border-[2.2px] border-neutral-200/90 inline-flex items-center justify-center text-[4.5px] font-black ml-0.5">YEAR</span>
+              </div>
+              <span class="text-[6px] tracking-widest text-neutral-400 mt-0.5">WARRANTY</span>
+            </div>
+          </div>
+        </div>
+
       </div>
 
-      <!-- STEP-BY-STEP ARABIC GUIDE BOX FOR CURRENT SELECTION -->
-      <div id="liveStepsBox" class="mt-3 bg-slate-950 border border-emerald-500/40 rounded-2xl p-3.5 text-xs space-y-2">
+      <!-- STEP-BY-STEP ARABIC GUIDE BOX -->
+      <div id="liveStepsBox" class="mt-3.5 bg-slate-950 border border-emerald-500/40 rounded-2xl p-3.5 text-xs space-y-2">
         <!-- Populated by JS -->
+      </div>
+
+      <!-- STICKER COOLING FAN NOTE -->
+      <div class="mt-2.5 bg-sky-950/40 border border-sky-800/60 rounded-xl px-3 py-2 text-[11px] text-sky-200 flex items-center gap-2">
+        <span>🌬️</span>
+        <span><strong>ملاحظة من ملصق الجهاز:</strong> بعد انتهاء الطبخ تستمر المروحة بالعمل تلقائياً لتبريد المايكرويف، وهذا أمر طبيعي تماماً.</span>
       </div>
     </section>
 
     <!-- ================= FOOD SELECTOR TABS ================= -->
     <section class="bg-slate-900 border border-slate-800 rounded-2xl p-3 shadow-lg">
-      <h2 class="text-xs font-black text-sky-400 mb-2">اختر الأكلة الموجودة عندك ليضيء مكان زرها الصحيح على المجسم:</h2>
+      <h2 class="text-xs font-black text-sky-400 mb-2">اختر الأكلة ليضيء مكان زرها الصحيح على الواجهة:</h2>
       <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 text-center">
         <button onclick="filterCategory('fish', this)" class="tab-btn active bg-slate-800 border border-slate-700 rounded-xl p-2 flex flex-col items-center">
           <span class="text-xl">🐟</span>
@@ -304,7 +442,7 @@
         </button>
       </div>
 
-      <input id="quickSearch" type="text" placeholder="ابحث عن أي برنامج أو أكلة (سلمون، دجاج، بطاطا، خبز، شواية)..."
+      <input id="quickSearch" type="text" placeholder="ابحث عن أي كود أو أكلة (مثل: سلمون، دجاج، بطاطا، 4-7، dEF 3)..."
         class="mt-2.5 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-sky-500">
     </section>
 
@@ -313,42 +451,43 @@
 
   </main>
 
-  <!-- ================= PDF TECHNICAL SPECS MODAL (FROM OTTO PDF) ================= -->
-  <div id="specsModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <!-- ================= TECHNICAL SPECS MODAL ================= -->
+  <div id="specsModal" onclick="if (event.target === this) toggleSpecsModal(false)" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-5 max-h-[85vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="text-base font-black text-white">📄 مواصفات LG MH 6565 CPB (من ملف PDF الألماني)</h3>
-        <button onclick="toggleSpecsModal()" class="text-slate-400 hover:text-white text-xl font-bold">✕</button>
+        <h3 class="text-base font-black text-white">📄 مواصفات LG MH 6565 CPB والملحقات</h3>
+        <button onclick="toggleSpecsModal(false)" class="text-slate-400 hover:text-white text-xl font-bold px-2">✕</button>
       </div>
       <div class="space-y-3 text-xs leading-relaxed text-slate-200">
         <div class="bg-slate-800/70 p-3 rounded-xl border border-slate-700">
           <h4 class="font-bold text-sky-400 mb-1">القدرة والتقنيات (Technische Daten):</h4>
           <ul class="list-disc list-inside space-y-1">
             <li><strong>السعة الداخلية:</strong> 25 لتر (قطر الصحن الزجاجي الدوار 29.2 سم).</li>
-            <li><strong>قدرة المايكرويف:</strong> 1000 واط مع 5 مستويات طاقة (1000W, 800W, 600W, 400W, 200W) بتقنية Smart Inverter.</li>
-            <li><strong>قدرة الشواية:</strong> 900 واط شواية كوارتز (Quarz Grill) أسرع بـ 75% من الشوايات التقليدية.</li>
-            <li><strong>عدد البرامج الأوتوماتيكية:</strong> 40 برنامجاً أوتوماتيكياً + 3 أوضاع يدوية.</li>
-            <li><strong>الطلاء الداخلي:</strong> طبقة EasyClean مضادة للبكتيريا بنسبة 99.99% وسهلة المسح.</li>
+            <li><strong>قدرة المايكرويف:</strong> 1000 واط مع 5 مستويات طاقة (<span dir="ltr" class="inline-block font-mono">1000W, 800W, 600W, 400W, 200W</span>) بتقنية Smart Inverter.</li>
+            <li><strong>قدرة الشواية:</strong> 900 واط شواية كوارتز (Quarz Grill).</li>
+            <li><strong>عدد البرامج:</strong> 40 برنامجاً أوتوماتيكياً + 3 أوضاع يدوية (المجموع 43).</li>
+            <li><strong>الطلاء الداخلي:</strong> طبقة EasyClean مضادة للبكتيريا بنسبة 99.99% وسهلة التنظيف.</li>
+            <li><strong>مروحة التبريد:</strong> تستمر بالعمل بعد انتهاء الطبخ لتبريد الجهاز (مذكور على ملصق الباب).</li>
           </ul>
         </div>
         <div class="bg-slate-800/70 p-3 rounded-xl border border-slate-700">
-          <h4 class="font-bold text-amber-400 mb-1">الملحقات الثلاثة المرفقة (Zubehör):</h4>
+          <h4 class="font-bold text-amber-400 mb-1">الملحقات الثلاثة (Zubehör):</h4>
           <ul class="list-disc list-inside space-y-1">
             <li><strong>الصحن الزجاجي (Glasdrehteller):</strong> يبقى دائماً في أسفل المايكرويف.</li>
-            <li><strong>صينية التحمير السوداء (Crispy Tablett):</strong> توضع فوق الصحن الزجاجي في برامج القلي الصحي (الهوائية) والشوي لتحمير الطعام من الأسفل بدون زيت.</li>
-            <li><strong>الشبك المعدني الدائري (Rost):</strong> يستخدم فقط عند تشغيل الشواية (Grill) لرفع الطعام قريباً من السخان العلوي.</li>
+            <li><strong>صينية التحمير السوداء (Crispy Tablett):</strong> توضع فوق الصحن الزجاجي في برامج القلي الصحي (الهوائية) والشوي لتحمير الطعام من الأسفل.</li>
+            <li><strong>الشبك المعدني الدائري (Rost):</strong> يستخدم فقط عند تشغيل الشواية (Grill) أو الوضع المشترك لرفع الطعام قريباً من السخان العلوي.</li>
           </ul>
         </div>
         <div class="bg-slate-800/70 p-3 rounded-xl border border-slate-700">
-          <h4 class="font-bold text-emerald-400 mb-1">توزيع الـ 40 برنامج في ملف الـ PDF:</h4>
+          <h4 class="font-bold text-emerald-400 mb-1">توزيع الـ 40 برنامج حسب ملصق الجهاز (MEZ66853608):</h4>
           <ul class="list-disc list-inside space-y-1">
-            <li>4 برامج فك تجميد ذكي (Inverter Defrost: dEF1 - dEF4).</li>
-            <li>8 برامج قلي صحي وتحمير مقرمش (Zdrowe smażenie: 1 - 8).</li>
-            <li>6 برامج شوي وتحمير (Röstprogramme / Pieczenie: 1-1 إلى 1-6).</li>
-            <li>8 برامج قائمة يومية (Popularne menu: 2-1 إلى 2-8).</li>
-            <li>4 برامج تذويب وتطرية (Aufweich- & Schmelzprogramme: 3-1 إلى 3-4).</li>
-            <li>8 برامج فك تجميد وطبخ وشوي مباشر (Garen und Grillen: 4-1 إلى 4-8).</li>
-            <li>برنامجان للتخمير وحفظ السخونة (5: Jogurt للبن الزبادي، 6: Podgrzewanie لحفظ الحرارة).</li>
+            <li>4 برامج فك تجميد ذكي (<span dir="ltr" class="inline-block font-mono">dEF 1 - dEF 4</span>).</li>
+            <li>8 برامج قلي صحي وتحمير مقرمش (<span dir="ltr" class="inline-block font-mono">Zdrowe smażenie: 1 - 8</span>).</li>
+            <li>6 برامج شوي وتحمير (<span dir="ltr" class="inline-block font-mono">1: Pieczenie (1-1 → 1-6)</span>).</li>
+            <li>8 برامج قائمة يومية (<span dir="ltr" class="inline-block font-mono">2: Popularne menu (2-1 → 2-8)</span>).</li>
+            <li>4 برامج تذويب وتطرية (<span dir="ltr" class="inline-block font-mono">3: Zmiękczanie i topienie (3-1 → 3-4)</span>).</li>
+            <li>8 برامج فك تجميد وطبخ مباشر (<span dir="ltr" class="inline-block font-mono">4: Rozmrażanie i gotowanie (4-1 → 4-8)</span>).</li>
+            <li>برنامجان مستقلان: <span dir="ltr" class="inline-block font-mono">5: Jogurt</span> (تحضير الزبادي) و <span dir="ltr" class="inline-block font-mono">6: Podgrzewanie</span> (حفظ السخونة/تسخين لطيف).</li>
           </ul>
         </div>
       </div>
@@ -357,6 +496,41 @@
 
   <script>
     let knobRotation = 0;
+    let currentItems = [];
+    let currentProgramId = null;
+    let quickStartSeconds = 0;
+    let isDoorVisible = window.innerWidth >= 640;
+    let showPanelLabels = true;
+
+    // Small glowing white status icons that appear above the 7-segment LED digits (like the real photo)
+    const ledTopIcons = {
+      defrost: `<svg class="w-6 h-5 stroke-sky-100 fill-none" viewBox="0 0 36 24" stroke-width="1.8">
+        <path d="M11 3 v6 M8 6 h6 M9 4 l4 4 M13 4 l-4 4" stroke-linecap="round"/>
+        <path d="M25 3 v6 M22 6 h6 M23 4 l4 4 M27 4 l-4 4" stroke-linecap="round"/>
+        <path d="M11 12 C11 12 8.5 16 8.5 17.8 A2.5 2.5 0 0 0 13.5 17.8 C13.5 16 11 12 11 12 Z"/>
+        <path d="M25 12 C25 12 22.5 16 22.5 17.8 A2.5 2.5 0 0 0 27.5 17.8 C27.5 16 25 12 25 12 Z"/>
+      </svg>`,
+      auto: `<svg class="w-6 h-5 stroke-sky-100 fill-none" viewBox="0 0 36 24" stroke-width="1.9">
+        <path d="M9 11 C8 6 14 4 17 7 C20 3 28 5 28 11" stroke-linecap="round"/>
+        <path d="M6 12 L8 20 H28 L30 12" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="18" y="17.5" fill="#e0f2fe" stroke="none" font-size="6.5" font-family="sans-serif" font-weight="800" text-anchor="middle">Auto</text>
+      </svg>`,
+      fry: `<svg class="w-6 h-5 stroke-sky-100 fill-none" viewBox="0 0 36 24" stroke-width="1.8">
+        <path d="M9 8 C7 5 12 3 18 5 C22 6 25 7 27 7" stroke-linecap="round"/>
+        <circle cx="18" cy="12" r="1.4" fill="#e0f2fe" stroke="none"/>
+        <path d="M7 14 L9 21 H27 L29 14" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      mode: `<svg class="w-7 h-5 stroke-sky-100 fill-none" viewBox="0 0 42 22" stroke-width="1.7">
+        <rect x="2" y="3" width="17" height="16" rx="2"/>
+        <path d="M5 8 Q8 6 11 8 T16 8 M5 13 Q8 11 11 13 T16 13" stroke-linecap="round"/>
+        <rect x="23" y="3" width="17" height="16" rx="2"/>
+        <polyline points="26,8 29,11 32,8 35,11 38,8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      quick: `<svg class="w-5 h-5 stroke-sky-100 fill-none" viewBox="0 0 24 24" stroke-width="2">
+        <path d="M4 9 Q8 6 12 9 T20 9 M4 14 Q8 11 12 14 T20 14 M4 19 Q8 16 12 19 T20 19" stroke-linecap="round"/>
+      </svg>`,
+      idle: ''
+    };
 
     const programsData = [
       // FISH
@@ -365,10 +539,10 @@
         presses: 1, code: 'dEF 3', ar: 'فك تجميد السمك فقط (بدون طبخ)', pl: 'Rozmrażanie: Ryba',
         tray: 'الصحن الزجاجي الدوار فقط',
         steps: [
-          'اضغط <strong>الزر الأحمر (تحت على اليسار)</strong> لتصفير الشاشة.',
+          'اضغط <strong>الزر الأحمر (تحت يسار)</strong> لتصفير الشاشة عند الحاجة.',
           'اضغط <strong>الزر العلوي الأيمن (رمز الثلج والقطرات Inverter)</strong> مرة واحدة.',
           '<strong>لف القرص الدوار لليمين (+)</strong> حتى يظهر على الشاشة <code>dEF 3</code>.',
-          'اضغط <strong>زر البرق الأبيض (تحت على اليمين)</strong> لتأكيد البرنامج.',
+          'اضغط <strong>زر البرق الأبيض (تحت يمين)</strong> لتأكيد البرنامج.',
           '<strong>لف القرص الدوار لليمين (+)</strong> لتحديد وزن السمك، ثم اضغط <strong>زر البرق (تحت يمين)</strong> ليبدأ.'
         ]
       },
@@ -377,23 +551,21 @@
         presses: 4, code: '4-7', ar: 'فك تجميد + شوي فيليه سلمون مجمد مباشرة', pl: 'Filety z łososia',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأحمر (تحت على اليسار)</strong> لتصفير الشاشة.',
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات متتالية</strong> حتى يظهر رقم <code>4</code>.',
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات متتالية</strong> حتى تظهر المجموعة <code>4</code>.',
           '<strong>لف القرص الدوار لليمين (+)</strong> حتى يظهر الكود <code>4-7</code>.',
-          'اضغط <strong>زر البرق الأبيض (تحت على اليمين)</strong> للتأكيد.',
+          'اضغط <strong>زر البرق الأبيض (تحت يمين)</strong> للتأكيد.',
           '<strong>لف القرص (+)</strong> لتحديد وزن السلمون، ثم اضغط <strong>زر البرق (تحت يمين)</strong> للتشغيل.'
         ]
       },
       {
-        id: 'fry4', cat: ['fish', 'fryer'], icon: '🐟🍟', btn: 'fry', posText: 'الزر الأوسط الأيسر (رسمة فخذ الدجاج والصينية)',
-        presses: 1, code: '4', ar: 'قلي صحي / تحمير فيليه سمك مقرمش (الهوائية)', pl: 'Zdrowe smażenie: Sznycel rybny',
+        id: 'fry4', cat: ['fish', 'fryer'], icon: '🐟🍟', btn: 'fry', posText: 'الزر الأوسط الأيسر (الهوائية / القلي الصحي)',
+        presses: 1, code: '4', ar: 'قلي صحي / تحمير شنيتزل أو فيليه سمك مقرمش', pl: 'Zdrowe smażenie: Sznycel rybny',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
           'ضع السمك المتبل على <strong>الصينية السوداء (Crispy Tablett)</strong>.',
-          'اضغط <strong>الزر الأوسط الأيسر (رسمة فخذ الدجاج)</strong> مرة واحدة.',
+          'اضغط <strong>الزر الأوسط الأيسر (القلي الصحي)</strong> مرة واحدة.',
           '<strong>لف القرص الدوار لليمين (+)</strong> حتى يظهر الرقم <code>4</code>.',
-          'اضغط <strong>زر البرق الأبيض (تحت على اليمين)</strong> للتأكيد.',
-          '<strong>لف القرص (+)</strong> لتحديد الوزن، ثم اضغط <strong>زر البرق (تحت يمين)</strong> للتشغيل.'
+          'اضغط <strong>زر البرق الأبيض (تحت يمين)</strong> للتأكيد، ثم حدد الوزن بالقرص واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
@@ -401,7 +573,7 @@
         presses: 4, code: '4-8', ar: 'فك تجميد وطبخ روبيان / جمبري مجمد', pl: 'Krewetki',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات متتالية</strong> ليظهر رقم <code>4</code>.',
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات متتالية</strong> لتظهر المجموعة <code>4</code>.',
           '<strong>لف القرص الدوار لليمين (+)</strong> حتى يظهر الكود <code>4-8</code>.',
           'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم لف القرص لتحديد الوزن واضغط <strong>زر البرق</strong>.'
         ]
@@ -409,75 +581,75 @@
 
       // HEALTHY FRY / AIR FRYER (Middle-Left Button)
       {
-        id: 'fry5', cat: ['fryer', 'veg'], icon: '🍟', btn: 'fry', posText: 'الزر الأوسط الأيسر (رسمة فخذ الدجاج والصينية)',
+        id: 'fry5', cat: ['fryer', 'veg'], icon: '🍟', btn: 'fry', posText: 'الزر الأوسط الأيسر (الهوائية / القلي الصحي)',
         presses: 1, code: '5', ar: 'بطاطا مقلية مقرمشة بدون زيت (فرايز - الهوائية)', pl: 'Zdrowe smażenie: Frytki',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
           'افرد البطاطا على <strong>الصينية السوداء (Crispy Tablett)</strong>.',
-          'اضغط <strong>الزر الأوسط الأيسر (رسمة فخذ الدجاج)</strong> مرة واحدة.',
+          'اضغط <strong>الزر الأوسط الأيسر (القلي الصحي)</strong> مرة واحدة.',
           '<strong>لف القرص الدوار لليمين (+)</strong> حتى يظهر الرقم <code>5</code>.',
           'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم لف القرص لتحديد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
-        id: 'fry1', cat: ['fryer', 'chicken'], icon: '🍗', btn: 'fry', posText: 'الزر الأوسط الأيسر (رسمة فخذ الدجاج والصينية)',
+        id: 'fry1', cat: ['fryer', 'chicken'], icon: '🍗', btn: 'fry', posText: 'الزر الأوسط الأيسر (الهوائية / القلي الصحي)',
         presses: 1, code: '1', ar: 'شنيتزل دجاج مقرمش (بانيه - الهوائية)', pl: 'Zdrowe smażenie: Sznycel z kurczaka',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
           'ضع شنيتزل الدجاج على <strong>الصينية السوداء (Crispy Tablett)</strong>.',
-          'اضغط <strong>الزر الأوسط الأيسر (رسمة فخذ الدجاج)</strong> مرة واحدة (سيظهر رقم <code>1</code>).',
+          'اضغط <strong>الزر الأوسط الأيسر (القلي الصحي)</strong> مرة واحدة (سيظهر الرقم <code>1</code> مباشرة).',
           'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم لف القرص لتحديد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
-        id: 'fry2', cat: ['fryer', 'chicken'], icon: '🍗🔥', btn: 'fry', posText: 'الزر الأوسط الأيسر (رسمة فخذ الدجاج والصينية)',
+        id: 'fry2', cat: ['fryer', 'chicken'], icon: '🍗🔥', btn: 'fry', posText: 'الزر الأوسط الأيسر (الهوائية / القلي الصحي)',
         presses: 1, code: '2', ar: 'أجنحة دجاج محمرة ومشوية (الهوائية)', pl: 'Zdrowe smażenie: Skrzydełka z kurczaka',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
           'رتب أجنحة الدجاج على <strong>الصينية السوداء (Crispy Tablett)</strong>.',
-          'اضغط <strong>الزر الأوسط الأيسر (رسمة فخذ الدجاج)</strong> مرة واحدة.',
+          'اضغط <strong>الزر الأوسط الأيسر (القلي الصحي)</strong> مرة واحدة.',
           '<strong>لف القرص الدوار لليمين (+)</strong> للرقم <code>2</code>.',
           'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم حدد الوزن بالقرص واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
-        id: 'fry3', cat: ['fryer', 'meat'], icon: '🥩🔥', btn: 'fry', posText: 'الزر الأوسط الأيسر (رسمة فخذ الدجاج والصينية)',
+        id: 'fry3', cat: ['fryer', 'meat'], icon: '🥩🔥', btn: 'fry', posText: 'الزر الأوسط الأيسر (الهوائية / القلي الصحي)',
         presses: 1, code: '3', ar: 'شوي كوتليت / شرائح لحم أو كفتة (الهوائية)', pl: 'Zdrowe smażenie: Kotlet',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
           'ضع اللحم على <strong>الصينية السوداء (Crispy Tablett)</strong>.',
-          'اضغط <strong>الزر الأوسط الأيسر (رسمة فخذ الدجاج)</strong> مرة واحدة.',
+          'اضغط <strong>الزر الأوسط الأيسر (القلي الصحي)</strong> مرة واحدة.',
           '<strong>لف القرص لليمين (+)</strong> للرقم <code>3</code>.',
           'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم حدد الوزن بالقرص واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
-        id: 'fry6', cat: ['fryer', 'meat'], icon: '🍔', btn: 'fry', posText: 'الزر الأوسط الأيسر (رسمة فخذ الدجاج والصينية)',
+        id: 'fry6', cat: ['fryer', 'meat'], icon: '🍔', btn: 'fry', posText: 'الزر الأوسط الأيسر (الهوائية / القلي الصحي)',
         presses: 1, code: '6', ar: 'شوي برغر (هامبرغر - الهوائية)', pl: 'Zdrowe smażenie: Hamburgery',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
           'ضع أقراص البرغر على <strong>الصينية السوداء (Crispy Tablett)</strong>.',
-          'اضغط <strong>الزر الأوسط الأيسر (رسمة فخذ الدجاج)</strong> مرة واحدة.',
+          'اضغط <strong>الزر الأوسط الأيسر (القلي الصحي)</strong> مرة واحدة.',
           '<strong>لف القرص لليمين (+)</strong> للرقم <code>6</code>.',
           'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم حدد الوزن بالقرص واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
-        id: 'fry7', cat: ['fryer', 'meat'], icon: '🌭', btn: 'fry', posText: 'الزر الأوسط الأيسر (رسمة فخذ الدجاج والصينية)',
+        id: 'fry7', cat: ['fryer', 'meat'], icon: '🌭', btn: 'fry', posText: 'الزر الأوسط الأيسر (الهوائية / القلي الصحي)',
         presses: 1, code: '7', ar: 'شوي نقانق / سجق (الهوائية)', pl: 'Zdrowe smażenie: Kiełbaski',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيسر (رسمة فخذ الدجاج)</strong> مرة واحدة.',
+          'اضغط <strong>الزر الأوسط الأيسر (القلي الصحي)</strong> مرة واحدة.',
           '<strong>لف القرص لليمين (+)</strong> للرقم <code>7</code>.',
           'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم حدد الوزن بالقرص واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
-        id: 'fry8', cat: ['fryer', 'veg'], icon: '🥔🔥', btn: 'fry', posText: 'الزر الأوسط الأيسر (رسمة فخذ الدجاج والصينية)',
+        id: 'fry8', cat: ['fryer', 'veg'], icon: '🥔🔥', btn: 'fry', posText: 'الزر الأوسط الأيسر (الهوائية / القلي الصحي)',
         presses: 1, code: '8', ar: 'شوي بطاطا ودجز متبلة (الهوائية)', pl: 'Zdrowe smażenie: Łódeczki ziemniaczane',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيسر (رسمة فخذ الدجاج)</strong> مرة واحدة.',
+          'اضغط <strong>الزر الأوسط الأيسر (القلي الصحي)</strong> مرة واحدة.',
           '<strong>لف القرص لليمين (+)</strong> للرقم <code>8</code>.',
           'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم حدد الوزن بالقرص واضغط <strong>زر البرق</strong>.'
         ]
@@ -499,27 +671,26 @@
         presses: 1, code: '1-3', ar: 'شوي دجاج كامل أو قطع دجاج كبيرة', pl: 'Pieczenie: Pieczony kurczak',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرة واحدة</strong> ليظهر رقم <code>1</code>.',
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرة واحدة</strong> لتظهر المجموعة <code>1</code>.',
           '<strong>لف القرص لليمين (+)</strong> حتى يظهر الكود <code>1-3</code>.',
           'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم حدد الوزن بالقرص واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
         id: 'auto2-1', cat: ['chicken'], icon: '🍗🍲', btn: 'auto', posText: 'الزر الأوسط الأيمن (رمز القبة Auto Inverter)',
-        presses: 2, code: '2-1', ar: 'طبخ دبابيس / أفخاذ دجاج بالصلصة', pl: 'Udka z kurczaka w śliwkach',
+        presses: 2, code: '2-1', ar: 'طبخ أفخاذ دجاج بالبرقوق (أو الصلصة)', pl: 'Udka z kurczaka w śliwkach',
         tray: 'وعاء بايركس فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> ليظهر رقم <code>2</code>.',
-          '<strong>لف القرص لليمين (+)</strong> حتى يظهر الكود <code>2-1</code>.',
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> لتظهر المجموعة <code>2</code> (يظهر <code>2-1</code> مباشرة).',
           'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم حدد الوزن بالقرص واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
-        id: 'auto4-3', cat: ['chicken', 'fryer'], icon: ' nuggets', btn: 'auto', posText: 'الزر الأوسط الأيمن (رمز القبة Auto Inverter)',
+        id: 'auto4-3', cat: ['chicken', 'fryer'], icon: '🍗✨', btn: 'auto', posText: 'الزر الأوسط الأيمن (رمز القبة Auto Inverter)',
         presses: 4, code: '4-3', ar: 'فك تجميد وتحمير ناغتس دجاج مجمد', pl: 'Nuggetsy z kurczaka',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات</strong> ليظهر رقم <code>4</code>.',
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات</strong> لتظهر المجموعة <code>4</code>.',
           '<strong>لف القرص لليمين (+)</strong> حتى يظهر الكود <code>4-3</code>.',
           'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم حدد الوزن بالقرص واضغط <strong>زر البرق</strong>.'
         ]
@@ -531,7 +702,7 @@
         presses: 1, code: 'dEF 1', ar: 'فك تجميد اللحوم الحمراء', pl: 'Rozmrażanie: Mięso',
         tray: 'الصحن الزجاجي الدوار فقط',
         steps: [
-          'اضغط <strong>الزر العلوي الأيمن (الثلج والقطرات Inverter)</strong> مرة واحدة ليظهر <code>dEF 1</code>.',
+          'اضغط <strong>الزر العلوي الأيمن (الثلج والقطرات Inverter)</strong> مرة واحدة ليظهر <code>dEF 1</code> مباشرة.',
           'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم حدد الوزن بالقرص واضغط <strong>زر البرق</strong>.'
         ]
       },
@@ -540,7 +711,7 @@
         presses: 1, code: '1-2', ar: 'شوي لحم بقري (روست بيف)', pl: 'Pieczenie: Pieczeń wołowa',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرة واحدة</strong> ليظهر رقم <code>1</code>.',
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرة واحدة</strong> لتظهر المجموعة <code>1</code>.',
           '<strong>لف القرص لليمين (+)</strong> للكود <code>1-2</code>.',
           'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم حدد الوزن بالقرص واضغط <strong>زر البرق</strong>.'
         ]
@@ -550,27 +721,27 @@
         presses: 1, code: '1-4', ar: 'شوي لحم غنم / ضأن', pl: 'Pieczenie: Pieczeń jagnięca',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرة واحدة</strong> ليظهر رقم <code>1</code>.',
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرة واحدة</strong> لتظهر المجموعة <code>1</code>.',
           '<strong>لف القرص لليمين (+)</strong> للكود <code>1-4</code>.',
           'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم حدد الوزن بالقرص واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
         id: 'auto1-5', cat: ['meat'], icon: '🍖', btn: 'auto', posText: 'الزر الأوسط الأيمن (رمز القبة Auto Inverter)',
-        presses: 1, code: '1-5', ar: 'شوي لحم سميك (Pieczeń wieprzowa)', pl: 'Pieczenie: Pieczeń wieprzowa',
+        presses: 1, code: '1-5', ar: 'شوي لحم خنزير (أو قطعة لحم سميكة)', pl: 'Pieczenie: Pieczeń wieprzowa',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرة واحدة</strong> ليظهر رقم <code>1</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>1-5</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرة واحدة</strong> لتظهر المجموعة <code>1</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>1-5</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
         id: 'auto2-3', cat: ['meat', 'veg'], icon: '🍆🥩', btn: 'auto', posText: 'الزر الأوسط الأيمن (رمز القبة Auto Inverter)',
-        presses: 2, code: '2-3', ar: 'صينية فيليه لحم مع باذنجان', pl: 'Polędwiczka z bakłażanem',
+        presses: 2, code: '2-3', ar: 'فيليه لحم خنزير بالبيكون مع باذنجان (أو صينية فيليه بالباذنجان)', pl: 'Polędwiczka wieprzowa w boczku z bakłażanem',
         tray: 'وعاء بايركس فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> ليظهر رقم <code>2</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>2-3</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> لتظهر المجموعة <code>2</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>2-3</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
 
@@ -580,8 +751,8 @@
         presses: 1, code: '1-1', ar: 'شوي بطاطا كاملة بقشرها', pl: 'Pieczenie: Ziemniaki w mundurkach',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرة واحدة</strong> ليظهر رقم <code>1</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>1-1</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرة واحدة</strong> ليظهر الكود <code>1-1</code> مباشرة.',
+          'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم حدد الوزن بالقرص واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
@@ -589,26 +760,26 @@
         presses: 1, code: '1-6', ar: 'شوي خضار مشكلة', pl: 'Pieczenie: Pieczone warzywa',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرة واحدة</strong> ليظهر رقم <code>1</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>1-6</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرة واحدة</strong> لتظهر المجموعة <code>1</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>1-6</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
         id: 'auto2-6', cat: ['veg'], icon: '🍚🍝', btn: 'auto', posText: 'الزر الأوسط الأيمن (رمز القبة Auto Inverter)',
-        presses: 2, code: '2-6', ar: 'طبخ الأرز أو المعكرونة', pl: 'Ryż / Makaron',
+        presses: 2, code: '2-6', ar: 'طبخ الأرز أو المعكرونة', pl: 'Ryż/Makaron',
         tray: 'وعاء بايركس عميق فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> ليظهر رقم <code>2</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>2-6</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> لتظهر المجموعة <code>2</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>2-6</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
         id: 'auto2-4', cat: ['veg'], icon: '🧀🥔', btn: 'auto', posText: 'الزر الأوسط الأيمن (رمز القبة Auto Inverter)',
-        presses: 2, code: '2-4', ar: 'غراتان بطاطا بالفرن', pl: 'Zapiekanka ziemniaczana',
+        presses: 2, code: '2-4', ar: 'غراتان / صينية بطاطا بالفرن', pl: 'Zapiekanka ziemniaczana',
         tray: 'وعاء بايركس أو الصينية السوداء',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> ليظهر رقم <code>2</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>2-4</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> لتظهر المجموعة <code>2</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>2-4</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
@@ -616,8 +787,8 @@
         presses: 2, code: '2-5', ar: 'راتاتوي خضار / مسقعة', pl: 'Ratatouille',
         tray: 'وعاء بايركس فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> ليظهر رقم <code>2</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>2-5</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> لتظهر المجموعة <code>2</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>2-5</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
@@ -625,8 +796,8 @@
         presses: 2, code: '2-7', ar: 'طماطم محشية بالفرن', pl: 'Faszerowane pomidory',
         tray: 'وعاء بايركس أو الصينية السوداء',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> ليظهر رقم <code>2</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>2-7</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> لتظهر المجموعة <code>2</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>2-7</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
@@ -634,17 +805,17 @@
         presses: 2, code: '2-8', ar: 'كوسا محشية بالفرن', pl: 'Faszerowana cukinia',
         tray: 'وعاء بايركس أو الصينية السوداء',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> ليظهر رقم <code>2</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>2-8</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> لتظهر المجموعة <code>2</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>2-8</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
         id: 'auto2-2', cat: ['veg'], icon: '🥣', btn: 'auto', posText: 'الزر الأوسط الأيمن (رمز القبة Auto Inverter)',
-        presses: 2, code: '2-2', ar: 'شوربة جوليان بالخبز', pl: 'Zupa julienne w bułce',
+        presses: 2, code: '2-2', ar: 'شوربة جوليان في رغيف خبز', pl: 'Zupa julienne w bułce',
         tray: 'وعاء شوربة فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> ليظهر رقم <code>2</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>2-2</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>مرتين</strong> لتظهر المجموعة <code>2</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>2-2</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
 
@@ -661,29 +832,29 @@
       },
       {
         id: 'auto4-1', cat: ['bakery'], icon: '🥐🔥', btn: 'auto', posText: 'الزر الأوسط الأيمن (رمز القبة Auto Inverter)',
-        presses: 4, code: '4-1', ar: 'فك تجميد وتحميص باغيت / كرواسون', pl: 'Bagietka / Rogal',
+        presses: 4, code: '4-1', ar: 'فك تجميد وتحميص باغيت / كرواسون', pl: 'Bagietka/Rogal',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات</strong> ليظهر رقم <code>4</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>4-1</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات</strong> ليظهر الكود <code>4-1</code> مباشرة.',
+          'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم حدد الوزن بالقرص واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
         id: 'auto4-5', cat: ['bakery'], icon: '🍕', btn: 'auto', posText: 'الزر الأوسط الأيمن (رمز القبة Auto Inverter)',
-        presses: 4, code: '4-5', ar: 'بيتزا مجمدة (عجينة سميكة)', pl: 'Mrożona pizza (grubym)',
+        presses: 4, code: '4-5', ar: 'بيتزا مجمدة (عجينة سميكة)', pl: 'Mrożona pizza (na grubym cieście)',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات</strong> ليظهر رقم <code>4</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>4-5</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات</strong> لتظهر المجموعة <code>4</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>4-5</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
         id: 'auto4-6', cat: ['bakery'], icon: '🍕✨', btn: 'auto', posText: 'الزر الأوسط الأيمن (رمز القبة Auto Inverter)',
-        presses: 4, code: '4-6', ar: 'بيتزا مجمدة (عجينة رقيقة)', pl: 'Mrożona pizza (cienkim)',
+        presses: 4, code: '4-6', ar: 'بيتزا مجمدة (عجينة رقيقة)', pl: 'Mrożona pizza (na cienkim cieście)',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات</strong> ليظهر رقم <code>4</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>4-6</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات</strong> لتظهر المجموعة <code>4</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>4-6</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
@@ -691,8 +862,8 @@
         presses: 4, code: '4-4', ar: 'لازانيا مجمدة', pl: 'Mrożona lasagna',
         tray: 'الصحن الزجاجي الدوار فقط',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات</strong> ليظهر رقم <code>4</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>4-4</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات</strong> لتظهر المجموعة <code>4</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>4-4</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
@@ -700,8 +871,8 @@
         presses: 4, code: '4-2', ar: 'أصابع الجبنة المقلية المجمدة', pl: 'Paluszki serowe',
         tray: 'الصينية السوداء (Crispy Tablett) فوق الصحن الزجاجي',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات</strong> ليظهر رقم <code>4</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>4-2</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>4 مرات</strong> لتظهر المجموعة <code>4</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>4-2</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
 
@@ -711,8 +882,8 @@
         presses: 1, code: '1000W', ar: 'تسخين المايكرويف اليومي (5 مستويات طاقة)', pl: 'Gotowanie na czas',
         tray: 'الصحن الزجاجي الدوار فقط (بدون أي معدن)',
         steps: [
-          '<strong>للتسخين الفوري (أسهل طريقة):</strong> اضغط مباشرة على <strong>زر البرق الأبيض (تحت على اليمين)</strong> ليبدأ فوراً لمدة 30 ثانية بقوة 1000W.',
-          '<strong>لتحديد قوة أقل (800W / 600W / 400W / 200W):</strong> اضغط <strong>الزر العلوي الأيسر</strong> مرة واحدة ⬅️ لف القرص لاختيار القوة واضغط زر البرق ⬅️ لف القرص لتحديد الوقت واضغط زر البرق.'
+          '<strong>للتسخين الفوري (أسهل طريقة):</strong> اضغط مباشرة على <strong>زر البرق الأبيض (تحت يمين)</strong> ليبدأ فوراً 30 ثانية بقوة <code>1000W</code> (كل ضغطة إضافية تزيد 30 ثانية).',
+          '<strong>لتحديد قوة أقل (<code>800W</code> / <code>600W</code> / <code>400W</code> / <code>200W</code>):</strong> اضغط <strong>الزر العلوي الأيسر</strong> مرة واحدة ⬅️ لف القرص لاختيار القوة واضغط زر البرق ⬅️ لف القرص لتحديد الوقت واضغط زر البرق.'
         ]
       },
       {
@@ -741,8 +912,8 @@
         presses: 3, code: '3-1', ar: 'تذويب الجبنة', pl: 'Topienie sera',
         tray: 'الصحن الزجاجي الدوار فقط',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>3 مرات</strong> ليظهر رقم <code>3</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>3-1</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>3 مرات</strong> ليظهر الكود <code>3-1</code> مباشرة.',
+          'اضغط <strong>زر البرق (تحت يمين)</strong>، ثم حدد الوزن بالقرص واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
@@ -750,8 +921,8 @@
         presses: 3, code: '3-2', ar: 'تطرية الآيس كريم المتجمد', pl: 'Zmiękczanie lodów',
         tray: 'الصحن الزجاجي الدوار فقط',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>3 مرات</strong> ليظهر رقم <code>3</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>3-2</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>3 مرات</strong> لتظهر المجموعة <code>3</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>3-2</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
@@ -759,8 +930,8 @@
         presses: 3, code: '3-3', ar: 'تذويب الزبدة', pl: 'Topienie masła',
         tray: 'الصحن الزجاجي الدوار فقط',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>3 مرات</strong> ليظهر رقم <code>3</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>3-3</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>3 مرات</strong> لتظهر المجموعة <code>3</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>3-3</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
@@ -768,47 +939,65 @@
         presses: 3, code: '3-4', ar: 'تذويب الشوكولاتة', pl: 'Topienie czekolady',
         tray: 'الصحن الزجاجي الدوار فقط',
         steps: [
-          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>3 مرات</strong> ليظهر رقم <code>3</code>.',
-          '<strong>لف القرص لليمين (+)</strong> للكود <code>3-4</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن.'
+          'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>3 مرات</strong> لتظهر المجموعة <code>3</code>.',
+          '<strong>لف القرص لليمين (+)</strong> للكود <code>3-4</code>، ثم اضغط <strong>زر البرق</strong> وحدد الوزن واضغط <strong>زر البرق</strong>.'
         ]
       },
       {
         id: 'auto5', cat: ['melt'], icon: '🥛', btn: 'auto', posText: 'الزر الأوسط الأيمن (رمز القبة Auto Inverter)',
-        presses: 5, code: '5', ar: 'تحضير اللبن الزبادي (Jogurt)', pl: '5: Jogurt',
+        presses: 5, code: '5', ar: 'تحضير اللبن الزبادي (تخمير)', pl: '5: Jogurt',
         tray: 'الصحن الزجاجي الدوار فقط',
         steps: [
           'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>5 مرات متتالية</strong> حتى يظهر الرقم <code>5</code>.',
-          'اضغط <strong>زر البرق الأبيض (تحت يمين)</strong> للتشغيل.'
+          'اضغط <strong>زر البرق الأبيض (تحت يمين)</strong> للتشغيل (أو للتأكيد إن طُلب على الشاشة).'
         ]
       },
       {
         id: 'auto6', cat: ['melt', 'manual'], icon: '♨️', btn: 'auto', posText: 'الزر الأوسط الأيمن (رمز القبة Auto Inverter)',
-        presses: 6, code: '6', ar: 'حفظ سخونة الطعام (Podgrzewanie)', pl: '6: Podgrzewanie',
+        presses: 6, code: '6', ar: 'حفظ سخونة الطعام / تسخين لطيف', pl: '6: Podgrzewanie',
         tray: 'الصحن الزجاجي الدوار فقط',
         steps: [
           'اضغط <strong>الزر الأوسط الأيمن (Auto Inverter)</strong> <strong>6 مرات متتالية</strong> حتى يظهر الرقم <code>6</code>.',
-          'اضغط <strong>زر البرق الأبيض (تحت يمين)</strong> للتشغيل.'
+          'اضغط <strong>زر البرق الأبيض (تحت يمين)</strong> للتشغيل (حدد المدة بالقرص إذا طلبت الشاشة ذلك).'
         ]
       }
     ];
 
-    function highlightOnModel(progId) {
-      const p = programsData.find(x => x.id === progId);
-      if (!p) return;
-
-      // Update LED & Door preview
-      document.getElementById('ledScreen').innerText = p.code;
-      document.getElementById('ledArabicHint').innerText = p.ar;
-      document.getElementById('insideTrayIcon').innerText = p.icon;
-      document.getElementById('insideTrayText').innerText = p.tray;
-
-      // Reset all buttons
+    function clearAllButtonGlows() {
       ['mode', 'defrost', 'fry', 'auto', 'stop', 'start'].forEach(k => {
         const el = document.getElementById('btn-phys-' + k);
         if (el) el.classList.remove('active-glow', 'pulse-target');
         const bdg = document.getElementById('badge-' + k);
         if (bdg) bdg.classList.add('hidden');
       });
+    }
+
+    function updateActiveCardUI() {
+      document.querySelectorAll('[data-prog-card]').forEach(card => {
+        const isSelected = card.getAttribute('data-prog-card') === currentProgramId;
+        card.classList.toggle('border-emerald-500', isSelected);
+        card.classList.toggle('bg-slate-800/90', isSelected);
+        card.classList.toggle('border-slate-800', !isSelected);
+        card.classList.toggle('bg-slate-900', !isSelected);
+      });
+    }
+
+    function highlightOnModel(progId, skipDialSpin = false) {
+      const p = programsData.find(x => x.id === progId);
+      if (!p) return;
+
+      currentProgramId = p.id;
+      quickStartSeconds = 0;
+
+      // Update LED, top status icon & door preview
+      document.getElementById('ledTopIcon').innerHTML = ledTopIcons[p.btn] || '';
+      document.getElementById('ledScreen').innerText = p.code;
+      document.getElementById('ledArabicHint').innerText = p.ar;
+      document.getElementById('insideTrayIcon').innerText = p.icon;
+      document.getElementById('insideTrayText').innerText = p.tray;
+      document.getElementById('cavityGlow').style.opacity = '0.9';
+
+      clearAllButtonGlows();
 
       // Highlight target physical button
       const targetBtn = document.getElementById('btn-phys-' + p.btn);
@@ -819,42 +1008,59 @@
         targetBadge.innerText = p.presses === 1 ? 'اضغط 1 مرة' : `اضغط ${p.presses} مرات`;
       }
 
-      // Rotate knob slightly for visual feedback
-      turnDial(1, true);
+      if (!skipDialSpin) {
+        knobRotation += 30;
+        document.getElementById('knobElement').style.transform = `rotate(${knobRotation}deg)`;
+      }
 
       // Update steps box
       document.getElementById('liveStepsBox').innerHTML = `
-        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
           <span class="font-black text-sm text-emerald-400">${p.icon} ${p.ar}</span>
-          <span class="bg-sky-500/20 text-sky-300 border border-sky-500/40 font-mono font-bold px-2.5 py-0.5 rounded text-xs">${p.code}</span>
+          <span dir="ltr" class="bg-sky-500/20 text-sky-300 border border-sky-500/40 font-mono font-bold px-2.5 py-0.5 rounded text-xs shrink-0">${p.code}</span>
         </div>
-        <div class="text-[11px] text-amber-300">
-          📍 <strong>مكان الزر الحقيقي:</strong> ${p.posText} | 🍽️ <strong>القطعة المستخدمة:</strong> ${p.tray}
+        <div class="text-[11px] text-amber-300 leading-relaxed">
+          📍 <strong>مكان الزر الحقيقي:</strong> ${p.posText}
+          <br>🍽️ <strong>القطعة المستخدمة:</strong> ${p.tray}
         </div>
         <ol class="list-decimal list-inside space-y-1 text-slate-200 leading-relaxed pt-1">
           ${p.steps.map(s => `<li>${s}</li>`).join('')}
         </ol>
       `;
+
+      updateActiveCardUI();
     }
 
     function renderList(items) {
+      currentItems = items;
       const container = document.getElementById('cardsList');
-      container.innerHTML = items.map(p => `
-        <div onclick="highlightOnModel('${p.id}'); window.scrollTo({top: 0, behavior: 'smooth'});"
-          class="bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-sky-500 rounded-2xl p-3.5 cursor-pointer transition shadow">
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-extrabold text-sm text-white">${p.icon} ${p.ar}</span>
-            <span class="bg-sky-600/20 text-sky-300 border border-sky-500/40 font-mono font-black px-2.5 py-0.5 rounded-lg text-xs">${p.code}</span>
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">
+            ❌ لا توجد برامج مطابقة لبحثك. جرّب كلمة أخرى (مثل: سلمون، بطاطا، بيتزا، 4-7).
           </div>
-          <div class="text-[11px] text-slate-400 mb-1.5">📍 ${p.posText} — (${p.pl})</div>
-          <div class="text-[11px] text-emerald-400 font-bold">اضغط هنا لإضاءة الزر على المجسم بالأعلى ⬆️</div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(p => `
+        <div data-prog-card="${p.id}" onclick="highlightOnModel('${p.id}'); window.scrollTo({top: 0, behavior: 'smooth'});"
+          class="bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-sky-500 rounded-2xl p-3.5 cursor-pointer transition shadow">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-extrabold text-sm text-white">${p.icon} ${p.ar}</span>
+            <span dir="ltr" class="bg-sky-600/20 text-sky-300 border border-sky-500/40 font-mono font-black px-2.5 py-0.5 rounded-lg text-xs shrink-0">${p.code}</span>
+          </div>
+          <div class="text-[11px] text-slate-400 mb-1.5">📍 ${p.posText} — (<span dir="ltr" class="inline-block">${p.pl}</span>)</div>
+          <div class="text-[11px] text-emerald-400 font-bold">اضغط لإضاءة الزر وعرض الخطوات بالأعلى ⬆️</div>
         </div>
       `).join('');
 
-      if (items.length > 0) highlightOnModel(items[0].id);
+      highlightOnModel(items[0].id, true);
     }
 
     function filterCategory(cat, btnEl) {
+      document.getElementById('quickSearch').value = '';
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
       const filtered = programsData.filter(p => p.cat.includes(cat));
@@ -862,61 +1068,138 @@
     }
 
     function showAllPrograms() {
+      document.getElementById('quickSearch').value = '';
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       renderList(programsData);
     }
 
     function panelButtonClick(btnKey) {
+      document.getElementById('quickSearch').value = '';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       const matching = programsData.filter(p => p.btn === btnKey);
-      renderList(matching);
+
+      const alreadyViewingSame = currentItems.length === matching.length &&
+        currentItems.every((item, idx) => item.id === matching[idx].id);
+
+      if (alreadyViewingSame && matching.length > 1) {
+        const curIdx = matching.findIndex(x => x.id === currentProgramId);
+        const nextProg = matching[(curIdx + 1) % matching.length];
+        highlightOnModel(nextProg.id);
+      } else {
+        renderList(matching);
+      }
     }
 
-    function turnDial(dir, silent) {
+    function turnDial(dir) {
       knobRotation += dir * 30;
       document.getElementById('knobElement').style.transform = `rotate(${knobRotation}deg)`;
-      if (!silent) {
-        document.getElementById('dialInstruction').innerText = dir > 0
-          ? 'تم لف القرص لليمين (+) لزيادة الرقم أو الوزن'
-          : 'تم لف القرص لليسار (-) لإنقاص الرقم أو الوزن';
+
+      if (currentItems.length > 0) {
+        const curIdx = currentItems.findIndex(x => x.id === currentProgramId);
+        const nextIdx = curIdx === -1
+          ? 0
+          : (curIdx + dir + currentItems.length) % currentItems.length;
+        highlightOnModel(currentItems[nextIdx].id, true);
+        document.getElementById('dialInstruction').innerText =
+          `برنامج ${nextIdx + 1} من ${currentItems.length} (${dir > 0 ? '+' : '−'})`;
       }
     }
 
     function pressStopButton() {
+      quickStartSeconds = 0;
+      currentProgramId = null;
+      clearAllButtonGlows();
+      updateActiveCardUI();
+
+      document.getElementById('ledTopIcon').innerHTML = ledTopIcons.idle;
       document.getElementById('ledScreen').innerText = '0';
       document.getElementById('ledArabicHint').innerText = 'تم تصفير الشاشة (Stop / Clear)';
-      ['mode', 'defrost', 'fry', 'auto'].forEach(k => {
-        document.getElementById('btn-phys-' + k).classList.remove('active-glow', 'pulse-target');
-        document.getElementById('badge-' + k).classList.add('hidden');
-      });
+      document.getElementById('insideTrayIcon').innerText = '🍽️';
+      document.getElementById('insideTrayText').innerText = 'الصحن الزجاجي الدوار (29.2 سم)';
+      document.getElementById('cavityGlow').style.opacity = '0.2';
+      document.getElementById('dialInstruction').innerText = 'اضغط (−) أو (+) أو القرص للتنقل';
+      document.getElementById('liveStepsBox').innerHTML = `
+        <div class="text-slate-300 text-center py-1">
+          ⏹️ تم إيقاف وتصفير المايكرويف. اختر أكلة من الأسفل أو اضغط أحد أزرار اللوحة للبدء.
+        </div>
+      `;
     }
 
     function pressStartButton() {
-      document.getElementById('ledScreen').innerText = '0:30';
-      document.getElementById('ledArabicHint').innerText = 'تشغيل فوري 30 ثانية (1000W) / تأكيد';
+      quickStartSeconds += 30;
+      const mins = Math.floor(quickStartSeconds / 60);
+      const secs = String(quickStartSeconds % 60).padStart(2, '0');
+
+      clearAllButtonGlows();
+      const startBtn = document.getElementById('btn-phys-start');
+      if (startBtn) startBtn.classList.add('active-glow');
+
+      document.getElementById('ledTopIcon').innerHTML = ledTopIcons.quick;
+      document.getElementById('ledScreen').innerText = `${mins}:${secs}`;
+      document.getElementById('ledArabicHint').innerText = `تشغيل فوري بقوة 1000W (${quickStartSeconds} ثانية)`;
+      document.getElementById('insideTrayIcon').innerText = '⚡🍲';
+      document.getElementById('insideTrayText').innerText = 'الصحن الزجاجي الدوار فقط (بدون أي معدن)';
+      document.getElementById('cavityGlow').style.opacity = '1';
+      document.getElementById('liveStepsBox').innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+          <span class="font-black text-sm text-sky-400">⚡ التشغيل السريع (Quick Start +30s)</span>
+          <span dir="ltr" class="bg-sky-500/20 text-sky-300 border border-sky-500/40 font-mono font-bold px-2.5 py-0.5 rounded text-xs">${mins}:${secs}</span>
+        </div>
+        <p class="text-slate-200 leading-relaxed pt-1">
+          يعمل المايكرويف الآن مباشرة بأقصى قدرة (<code>1000W</code>). كل ضغطة إضافية على <strong>زر البرق الأبيض</strong> تزيد 30 ثانية، واضغط <strong>الزر الأحمر</strong> للإيقاف أو التصفير.
+        </p>
+      `;
+    }
+
+    function applyDoorVisibility() {
+      const door = document.getElementById('mwDoor');
+      door.classList.toggle('hidden', !isDoorVisible);
+      door.classList.toggle('flex', isDoorVisible);
     }
 
     function toggleFullDoor() {
-      const door = document.getElementById('mwDoor');
-      door.classList.toggle('hidden');
-      door.classList.toggle('flex');
+      isDoorVisible = !isDoorVisible;
+      applyDoorVisibility();
     }
 
-    function toggleSpecsModal() {
-      document.getElementById('specsModal').classList.toggle('hidden');
+    function togglePanelLabels() {
+      showPanelLabels = !showPanelLabels;
+      document.getElementById('microwaveChassis').classList.toggle('labels-hidden', !showPanelLabels);
+      document.getElementById('labelsToggleBtn').innerText = showPanelLabels ? 'إخفاء التسميات' : 'إظهار التسميات';
     }
+
+    function toggleSpecsModal(show) {
+      const modal = document.getElementById('specsModal');
+      if (typeof show === 'boolean') {
+        modal.classList.toggle('hidden', !show);
+      } else {
+        modal.classList.toggle('hidden');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggleSpecsModal(false);
+    });
 
     document.getElementById('quickSearch').addEventListener('input', (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      if (!q) { showAllPrograms(); return; }
+      const raw = e.target.value.trim().toLowerCase();
+      const compact = raw.replace(/\s+/g, '');
+      if (!raw) {
+        showAllPrograms();
+        return;
+      }
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       const filtered = programsData.filter(p =>
-        p.ar.toLowerCase().includes(q) ||
-        p.pl.toLowerCase().includes(q) ||
-        p.code.toLowerCase().includes(q)
+        p.ar.toLowerCase().includes(raw) ||
+        p.pl.toLowerCase().includes(raw) ||
+        p.code.toLowerCase().includes(raw) ||
+        p.code.toLowerCase().replace(/\s+/g, '').includes(compact)
       );
       renderList(filtered);
     });
 
     // Initial load
+    applyDoorVisibility();
     filterCategory('fish', document.querySelector('.tab-btn'));
   </script>
 </body>
